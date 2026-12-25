@@ -3,6 +3,7 @@
 
 @interface YTPlayerViewController : UIViewController
 @property (nonatomic, assign, readonly) YTPlayerResponse *playerResponse;
+@property (nonatomic, assign, readonly) YTPlayerResponse *contentPlayerResponse;
 @property (readonly, nonatomic) NSString *contentVideoID;
 @property (nonatomic, assign, readonly) CGFloat currentVideoTotalMediaTime;
 @property (nonatomic, strong) NSMutableDictionary *sponsorBlockValues;
