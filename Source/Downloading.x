@@ -22,6 +22,12 @@ static BOOL YTMU(NSString *key) {
 - (UIViewController *)_viewControllerForAncestor;
 @end
 
+static YTPlayerResponse *YTMUPlayerResponse(YTPlayerViewController *playerVC) {
+    if ([playerVC respondsToSelector:@selector(contentPlayerResponse)]) return playerVC.contentPlayerResponse;
+    if ([playerVC respondsToSelector:@selector(playerResponse)]) return playerVC.playerResponse;
+    return nil;
+}
+
 @interface ELMTouchCommandPropertiesHandler : NSObject
 - (void)downloadAudio:(YTPlayerViewController *)playerResponse;
 - (void)downloadCoverImage:(YTPlayerViewController *)playerResponse;
@@ -54,7 +60,7 @@ static BOOL YTMU(NSString *key) {
     YTMNowPlayingViewController *playingVC = (YTMNowPlayingViewController *)tapRecognizer.view._viewControllerForAncestor;
     YTMWatchViewController *watchVC = (YTMWatchViewController *)playingVC.parentViewController;
     YTPlayerViewController *playerVC = watchVC.playerViewController;
-    YTPlayerResponse *playerResponse = playerVC.playerResponse;
+    YTPlayerResponse *playerResponse = YTMUPlayerResponse(playerVC);
 
     if (playerResponse) {
         YTMActionSheetController *sheetController = [%c(YTMActionSheetController) musicActionSheetController];
@@ -90,7 +96,7 @@ static BOOL YTMU(NSString *key) {
 
 %new
 - (void)downloadAudio:(YTPlayerViewController *)playerVC {
-    YTPlayerResponse *playerResponse = playerVC.playerResponse;
+    YTPlayerResponse *playerResponse = YTMUPlayerResponse(playerVC);
 
     NSString *title = [playerResponse.playerData.videoDetails.title stringByReplacingOccurrencesOfString:@"/" withString:@""];
     NSString *author = [playerResponse.playerData.videoDetails.author stringByReplacingOccurrencesOfString:@"/" withString:@""];
